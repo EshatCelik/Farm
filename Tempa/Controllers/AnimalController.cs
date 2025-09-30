@@ -2,12 +2,13 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Tempa.Application.Commands.Animals;
+using Tempa.Application.Commands.DeleteAnimalById;
+using Tempa.WebAPI.Controllers;
 
 namespace Tempa.Api.Controllers
-{
-    [Route("api/[controller]")]
+{ 
     [ApiController]
-    public class AnimalController : ControllerBase
+    public class AnimalController : BaseController
     {
         private readonly IMediator _mediator;
         public AnimalController(IMediator mediator)
@@ -17,10 +18,17 @@ namespace Tempa.Api.Controllers
 
         [HttpPost]
 
-        public async Task<ActionResult<AnimalCreateResponse>> Create(AnimalCreateCommand command)
+        public async Task<IActionResult> Create(AnimalCreateCommand command,CancellationToken cancellationToken)
         {
-            _mediator.Send(command);
-            return Ok();
+         var repsonse=  await  _mediator.Send(command,cancellationToken);
+            return Ok(repsonse);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Delete(AnimalDeleteCommand command,CancellationToken cancellationToken)
+        {
+            var response=await _mediator.Send(command,cancellationToken);
+            return Ok( response);
         }
 
     }

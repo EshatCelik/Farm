@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Tempa.Application.Commands.Animals
 {
-    public class AnimalCreateResponse
+    public record AnimalCreateResponse
     {
         public string Message { get; set; } = "Hayvan kaydedildi";
     }

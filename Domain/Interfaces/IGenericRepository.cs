@@ -7,7 +7,7 @@ namespace Domain.Interfaces
         Task<T> CreateAsync(T entity,CancellationToken cancellationToken);
         Task<T> UpdateAsync(T entity);
         Task DeleteAsync(T entity); 
-        Task<T>GetById(int id);
+        Task<T>GetById(Guid id);
         Task<List<T>> GetAllAsync();
     }
 }
